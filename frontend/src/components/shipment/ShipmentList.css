@@ -1,0 +1,1493 @@
+/* =========================================================
+   CARGOCLOUD - SHIPMENT PAGE
+   Same visual theme as Warehouse page
+   Primary: Yellow
+   Secondary: Dark Navy
+   Background: Light Gray
+========================================================= */
+
+.shipment-page {
+  min-height: calc(100vh - 70px);
+  padding: 42px 30px 60px;
+  background: #f5f6f8;
+  color: #111827;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.shipment-page-header {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto 32px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.shipment-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.shipment-eyebrow {
+  margin-bottom: 8px;
+
+  color: #667085;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.shipment-header-text h1 {
+  margin: 0;
+
+  color: #111827;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.shipment-header-text p {
+  margin: 8px 0 0;
+
+  color: #667085;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   HEADER BUTTONS
+========================================================= */
+
+.shipment-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.shipment-refresh-button,
+.shipment-add-button {
+  height: 52px;
+  padding: 0 20px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shipment-refresh-button {
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #dce1e8;
+}
+
+.shipment-refresh-button:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: #cbd1d9;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.shipment-refresh-button span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.shipment-refresh-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.shipment-add-button {
+  color: #111827;
+  background: #ffc400;
+  border: 1px solid #ffc400;
+  box-shadow: none;
+}
+
+.shipment-add-button:hover {
+  background: #f0b800;
+  border-color: #f0b800;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(255, 196, 0, 0.22);
+}
+
+.shipment-add-button span {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+.shipment-alert {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto 20px;
+
+  padding: 16px 18px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  box-sizing: border-box;
+}
+
+.shipment-alert.error {
+  background: #fff4f3;
+  border: 1px solid #ffd4d0;
+  color: #b42318;
+}
+
+.shipment-alert.success {
+  background: #fffbea;
+  border: 1px solid #ffe28a;
+  color: #7a5a00;
+}
+
+.shipment-alert-symbol {
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.shipment-alert.error .shipment-alert-symbol {
+  background: #fecdca;
+  color: #b42318;
+}
+
+.shipment-alert.success .shipment-alert-symbol {
+  background: #ffe58a;
+  color: #6f5200;
+}
+
+.shipment-alert strong {
+  display: block;
+  margin-bottom: 3px;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.shipment-alert p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.shipment-stats {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto 26px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.shipment-stat-card {
+  min-height: 116px;
+  padding: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e6eb;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  box-sizing: border-box;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shipment-stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+}
+
+.shipment-stat-icon {
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff6cf;
+  color: #d39f00;
+}
+
+.shipment-stat-icon span {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.shipment-stat-icon.total {
+  background: #fff6cf;
+  color: #d39f00;
+}
+
+.shipment-stat-icon.assigned {
+  background: #fff6cf;
+  color: #c49200;
+}
+
+.shipment-stat-icon.transit {
+  background: #fff6cf;
+  color: #b98700;
+}
+
+.shipment-stat-icon.delivered {
+  background: #fff6cf;
+  color: #7a5a00;
+}
+
+.shipment-stat-label {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #64748b;
+
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.shipment-stat-card strong {
+  display: block;
+
+  color: #111827;
+
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.shipment-stat-card small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #8a96a8;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   MAIN SHIPMENT CARD
+========================================================= */
+
+.shipment-card {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e5ea;
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.shipment-card-header {
+  min-height: 92px;
+  padding: 22px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-bottom: 1px solid #e8ebef;
+
+  box-sizing: border-box;
+}
+
+.shipment-card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.shipment-card-header p {
+  margin: 5px 0 0;
+
+  color: #718096;
+
+  font-size: 13px;
+}
+
+.shipment-count {
+  padding: 8px 13px;
+
+  background: #fff6cf;
+
+  border-radius: 9px;
+
+  color: #7a5a00;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.shipment-toolbar {
+  padding: 18px 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  border-bottom: 1px solid #e8ebef;
+
+  box-sizing: border-box;
+}
+
+.shipment-search {
+  min-width: 0;
+  flex: 1;
+
+  height: 46px;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.shipment-search .search-icon {
+  position: absolute;
+  left: 15px;
+
+  color: #8a96a8;
+
+  font-size: 18px;
+
+  pointer-events: none;
+}
+
+.shipment-search input {
+  width: 100%;
+  height: 46px;
+
+  padding: 0 42px;
+
+  border: 1px solid #dce1e8;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #172033;
+
+  font-size: 14px;
+
+  outline: none;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.shipment-search input::placeholder {
+  color: #a1acbb;
+}
+
+.shipment-search input:focus {
+  border-color: #e5b000;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 196, 0, 0.14);
+}
+
+.clear-search {
+  position: absolute;
+  right: 12px;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #eef1f4;
+
+  color: #667085;
+
+  font-size: 18px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-search:hover {
+  background: #e2e6eb;
+  color: #111827;
+}
+
+/* =========================================================
+   STATUS FILTER
+========================================================= */
+
+.shipment-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+.shipment-filter label {
+  color: #68758a;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+}
+
+.shipment-filter select {
+  min-width: 166px;
+  height: 46px;
+
+  padding: 0 36px 0 14px;
+
+  border: 1px solid #dce1e8;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #263246;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.shipment-filter select:focus {
+  border-color: #e5b000;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 196, 0, 0.14);
+}
+
+/* =========================================================
+   FILTER SUMMARY
+========================================================= */
+
+.shipment-filter-summary {
+  padding: 12px 24px;
+
+  background: #fffdf3;
+
+  border-bottom: 1px solid #f0e5b7;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  color: #68758a;
+
+  font-size: 13px;
+}
+
+.shipment-filter-summary strong {
+  color: #111827;
+}
+
+.shipment-filter-summary button {
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #b38300;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.shipment-filter-summary button:hover {
+  color: #806000;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.shipment-loading {
+  min-height: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #667085;
+
+  font-size: 14px;
+}
+
+.shipment-spinner {
+  width: 20px;
+  height: 20px;
+
+  border: 3px solid #f1e4ae;
+  border-top-color: #e4ad00;
+
+  border-radius: 50%;
+
+  animation: shipmentSpin 0.8s linear infinite;
+}
+
+@keyframes shipmentSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.shipment-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.shipment-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  table-layout: auto;
+}
+
+.shipment-table thead {
+  background: #f8f9fa;
+}
+
+.shipment-table th {
+  padding: 14px 16px;
+
+  border-bottom: 1px solid #e1e5ea;
+
+  color: #5f6b7a;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+.shipment-table td {
+  padding: 16px;
+
+  border-bottom: 1px solid #edf0f3;
+
+  color: #172033;
+
+  font-size: 13px;
+
+  vertical-align: middle;
+}
+
+.shipment-table tbody tr {
+  background: #ffffff;
+
+  transition:
+    background-color 0.15s ease;
+}
+
+.shipment-table tbody tr:hover {
+  background: #fffdf4;
+}
+
+.shipment-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================================
+   TRACKING CELL
+========================================================= */
+
+.tracking-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 150px;
+}
+
+.tracking-icon {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: #fff6cf;
+  color: #c49200;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tracking-cell strong {
+  display: block;
+
+  color: #172033;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tracking-cell small {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #8a96a8;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   SHIPMENT DESCRIPTION
+========================================================= */
+
+.shipment-description {
+  min-width: 130px;
+}
+
+.shipment-description strong {
+  display: block;
+
+  color: #172033;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shipment-description small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #8a96a8;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.shipment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.55px;
+
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.shipment-status.pending {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+.shipment-status.assigned {
+  background: #fff3bf;
+  color: #9a7100;
+}
+
+.shipment-status.transit {
+  background: #fff6cf;
+  color: #b07f00;
+}
+
+.shipment-status.delivered {
+  background: #fff3bf;
+  color: #7a5a00;
+}
+
+.shipment-status.cancelled {
+  background: #fff0ef;
+  color: #b42318;
+}
+
+/* =========================================================
+   ASSIGN CARRIER SELECT
+========================================================= */
+
+.shipment-select,
+.shipment-status-select {
+  min-width: 145px;
+  height: 40px;
+
+  padding: 0 34px 0 12px;
+
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #273449;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.shipment-select:hover:not(:disabled),
+.shipment-status-select:hover:not(:disabled) {
+  border-color: #e5b000;
+}
+
+.shipment-select:focus,
+.shipment-status-select:focus {
+  border-color: #e5b000;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 196, 0, 0.14);
+}
+
+.shipment-select:disabled,
+.shipment-status-select:disabled {
+  background: #f6f7f8;
+  color: #98a2b3;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.shipment-empty {
+  min-height: 230px;
+
+  padding: 35px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  text-align: center;
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 14px;
+
+  border-radius: 12px;
+
+  background: #fff6cf;
+  color: #c49200;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+}
+
+.shipment-empty strong {
+  display: block;
+
+  color: #172033;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.shipment-empty span {
+  max-width: 420px;
+
+  margin-top: 6px;
+
+  color: #7a8798;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shipment-empty button {
+  margin-top: 16px;
+
+  padding: 10px 17px;
+
+  border: 1px solid #ffc400;
+  border-radius: 8px;
+
+  background: #ffc400;
+
+  color: #111827;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shipment-empty button:hover {
+  background: #f0b800;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   BOOKING MODAL
+========================================================= */
+
+.shipment-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  padding: 30px;
+
+  background: rgba(15, 23, 42, 0.52);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+}
+
+.shipment-modal {
+  width: min(700px, 100%);
+
+  max-height: calc(100vh - 60px);
+
+  background: #ffffff;
+
+  border-radius: 13px;
+
+  border: 1px solid #e0e4e9;
+
+  box-shadow:
+    0 20px 55px rgba(15, 23, 42, 0.22);
+
+  overflow: hidden;
+
+  animation: shipmentModalIn 0.18s ease-out;
+}
+
+@keyframes shipmentModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.shipment-modal-header {
+  min-height: 82px;
+
+  padding: 18px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #fffdf4;
+
+  border-bottom: 1px solid #eee6c8;
+
+  box-sizing: border-box;
+}
+
+.shipment-modal-header span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #a17a00;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.shipment-modal-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.shipment-modal-close {
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: #f1f3f5;
+
+  color: #596579;
+
+  font-size: 23px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.shipment-modal-close:hover {
+  background: #ffe9a3;
+  color: #7a5a00;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+  .shipment-page {
+    padding: 34px 24px 50px;
+  }
+
+  .shipment-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shipment-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 800px) {
+  .shipment-page {
+    padding: 28px 18px 45px;
+  }
+
+  .shipment-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shipment-header-actions {
+    padding-top: 0;
+  }
+
+  .shipment-refresh-button,
+  .shipment-add-button {
+    flex: 1;
+  }
+
+  .shipment-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shipment-filter {
+    justify-content: space-between;
+  }
+
+  .shipment-filter select {
+    flex: 1;
+  }
+
+  .shipment-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shipment-count {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .shipment-page {
+    padding: 22px 12px 35px;
+  }
+
+  .shipment-header-text h1 {
+    font-size: 29px;
+  }
+
+  .shipment-header-text p {
+    font-size: 14px;
+  }
+
+  .shipment-header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .shipment-refresh-button,
+  .shipment-add-button {
+    width: 100%;
+  }
+
+  .shipment-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .shipment-stat-card {
+    min-height: 100px;
+    padding: 18px;
+  }
+
+  .shipment-card-header {
+    padding: 18px;
+  }
+
+  .shipment-toolbar {
+    padding: 15px 18px;
+  }
+
+  .shipment-filter-summary {
+    padding: 12px 18px;
+  }
+
+  .shipment-modal-overlay {
+    padding: 15px;
+  }
+
+  .shipment-modal {
+    max-height: calc(100vh - 30px);
+  }
+}
+/* =========================================================
+   BOOK SHIPMENT FORM
+   Clean Warehouse-style Yellow Theme
+========================================================= */
+
+/*
+ * The ShipmentForm component currently contains
+ * regular labels, inputs, selects and buttons.
+ * These styles are scoped inside the shipment modal
+ * so they do not affect the rest of the application.
+ */
+
+.shipment-modal form {
+  padding: 24px;
+  background: #ffffff;
+}
+
+/* =========================================================
+   FORM LABELS
+========================================================= */
+
+.shipment-modal form label {
+  display: block;
+
+  margin: 0 0 7px;
+
+  color: #344054;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   FORM INPUTS + SELECTS
+========================================================= */
+
+.shipment-modal form input,
+.shipment-modal form select,
+.shipment-modal form textarea {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 0 13px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #172033;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Textarea */
+
+.shipment-modal form textarea {
+  min-height: 100px;
+  padding: 12px 13px;
+  resize: vertical;
+}
+
+/* Placeholder */
+
+.shipment-modal form input::placeholder,
+.shipment-modal form textarea::placeholder {
+  color: #98a2b3;
+}
+
+/* Focus */
+
+.shipment-modal form input:focus,
+.shipment-modal form select:focus,
+.shipment-modal form textarea:focus {
+  border-color: #e5b000;
+
+  box-shadow:
+    0 0 0 3px rgba(255, 196, 0, 0.15);
+}
+
+/* Hover */
+
+.shipment-modal form input:hover,
+.shipment-modal form select:hover,
+.shipment-modal form textarea:hover {
+  border-color: #c9d0d9;
+}
+
+/* =========================================================
+   FORM ROWS
+========================================================= */
+
+.shipment-modal form > div {
+  margin-bottom: 17px;
+}
+
+/*
+ * If ShipmentForm uses a wrapper around fields,
+ * make two-column layouts look clean.
+ */
+
+.shipment-modal form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* =========================================================
+   BUTTON AREA
+========================================================= */
+
+.shipment-modal form button {
+  min-height: 42px;
+
+  padding: 0 18px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.shipment-modal form button[type="button"] {
+  background: #ffffff;
+
+  border: 1px solid #d8dee6;
+
+  color: #344054;
+}
+
+.shipment-modal form button[type="button"]:hover {
+  background: #f8f9fa;
+
+  border-color: #c4cad3;
+
+  color: #172033;
+}
+
+/* =========================================================
+   SUBMIT / BOOK SHIPMENT BUTTON
+========================================================= */
+
+.shipment-modal form button[type="submit"] {
+  background: #ffc400;
+
+  border: 1px solid #ffc400;
+
+  color: #111827;
+
+  box-shadow: none;
+}
+
+.shipment-modal form button[type="submit"]:hover {
+  background: #f0b800;
+
+  border-color: #f0b800;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 14px rgba(255, 196, 0, 0.22);
+}
+
+.shipment-modal form button[type="submit"]:disabled {
+  background: #f5e8ad;
+
+  border-color: #f5e8ad;
+
+  color: #82754a;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   FORM BUTTON CONTAINER
+========================================================= */
+
+.shipment-modal form .form-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+/*
+ * If the form does not have a .form-actions wrapper,
+ * the last buttons are still kept visually separated.
+ */
+
+.shipment-modal form button + button {
+  margin-left: 8px;
+}
+
+/* =========================================================
+   FORM ERROR / SUCCESS
+========================================================= */
+
+.shipment-modal form .error,
+.shipment-modal form .form-error {
+  margin-top: 5px;
+
+  color: #b42318;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.shipment-modal form .success,
+.shipment-modal form .form-success {
+  margin-top: 5px;
+
+  color: #7a5a00;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SELECT ARROW / APPEARANCE
+========================================================= */
+
+.shipment-modal form select {
+  cursor: pointer;
+
+  appearance: auto;
+}
+
+/* =========================================================
+   MOBILE FORM
+========================================================= */
+
+@media (max-width: 600px) {
+  .shipment-modal form {
+    padding: 18px;
+  }
+
+  .shipment-modal form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .shipment-modal form button {
+    flex: 1;
+  }
+
+  .shipment-modal form .form-actions {
+    width: 100%;
+  }
+}
